@@ -40,6 +40,44 @@ static bool read_valid_date(const char *text, int *date_out) {
     return true;
 }
 
+//Checks a plate typed by the user and converts it to upper case; prints a message if it is bad
+static bool read_valid_plate(char *text) {
+    int length = strlen(text);
+
+    if (length < 2 || length > MAX_PLATE_LEN) {
+        printf("Invalid plate number: the length must be 2 to 8 characters.\n");
+        return false;
+    }
+    for (int i = 0; i < length; i++) {
+        if (!isalnum((unsigned char)text[i])) {
+            printf("Invalid plate number: only letters and digits are allowed.\n");
+            return false;
+        }
+        text[i] = toupper((unsigned char)text[i]);      //Plates are stored in upper case
+    }
+    return true;
+}
+
+//Checks a mileage typed by the user: digits only, zero or larger, and small enough for an int
+static bool read_valid_mileage(const char *text, int *mileage_out) {
+    int length = strlen(text);
+
+    for (int i = 0; i < length; i++) {
+        if (!isdigit((unsigned char)text[i])) {
+            printf("Invalid mileage: it must be a whole number, zero or larger.\n");
+            return false;
+        }
+    }
+    long value = strtol(text, NULL, 10);
+    if (length > 10 || value > 2147483647L) {
+        printf("Invalid mileage: the number is too large.\n");
+        return false;
+    }
+
+    *mileage_out = (int)value;
+    return true;
+}
+
 int main(void) {
 
     //Our three linked lists
@@ -77,9 +115,38 @@ int main(void) {
         }
 
         switch (choice) {
-        case 1:
-            /* TODO: add a new car to the available-for-rent list */
-            break;
+            case 1: {
+                char plate_buf[100];
+                char mileage_buf[100];
+                int mileage;
+
+                //Read both inputs before checking either one
+                printf("Enter plate number (2-8 letters or digits): ");
+                if (scanf("%99s", plate_buf) != 1) {
+                    break;
+                }
+                printf("Enter mileage: ");
+                if (scanf("%99s", mileage_buf) != 1) {
+                    break;
+                }
+
+                if (!read_valid_plate(plate_buf) || !read_valid_mileage(mileage_buf, &mileage)) {
+                    break;
+                }
+
+                //A new car's plate must not be in ANY of the three lists
+                if (is_plate_in_list(available_head, plate_buf) ||
+                    is_plate_in_list(rented_head, plate_buf) ||
+                    is_plate_in_list(repair_head, plate_buf)) {
+                    printf("Error: plate %s is already in the system.\n", plate_buf);
+                    break;
+                    }
+
+                insert_to_list(&available_head, plate_buf, mileage, NO_RETURN_DATE);
+                sort_list(&available_head, true, false);        //Keep the list ordered by mileage
+                printf("Car %s (%d km) added to the available-for-rent list.\n", plate_buf, mileage);
+                break;
+            }
 
         case 2:
             /* TODO: returned car -> available-for-rent list, print the charge */
