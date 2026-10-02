@@ -38,25 +38,25 @@ void prompt(void) {
  * @return Pointer to the newly added car, or NULL if memory could not be allocated.
  */
 struct car * insert_to_list(struct car ** head, char plate[], int mileage, int return_date) {
-    struct car *new_car = malloc(sizeof(struct car));   // 1. make a node
+    struct car *new_car = malloc(sizeof(struct car));   //Makes a node
     if (new_car == NULL) {
         return NULL;
     }
 
-    strncpy(new_car->plate, plate, MAX_PLATE_LEN);       // 2. fill it in
+    strncpy(new_car->plate, plate, MAX_PLATE_LEN);       //Fills it in
     new_car->plate[MAX_PLATE_LEN] = '\0';
     new_car->mileage = mileage;
     new_car->return_date = return_date;
-    new_car->next = NULL;                                // it will be the last node
+    new_car->next = NULL;                                //Last node
 
-    if (*head == NULL) {                                 // 3a. empty list: it becomes the head
+    if (*head == NULL) {                                 //Becomes the head
         *head = new_car;
-    } else {                                             // 3b. otherwise walk to the last node
+    } else {                                             //Walk to the last node
         struct car *cur = *head;
         while (cur->next != NULL) {
             cur = cur->next;
         }
-        cur->next = new_car;                             // and link it on
+        cur->next = new_car;                             //Link it on
     }
     return new_car;
 }
@@ -71,7 +71,7 @@ struct car * insert_to_list(struct car ** head, char plate[], int mileage, int r
  */
 void print_list(struct car *head) {
     if (head == NULL) {
-        printf("(empty)\n");   // print the "(empty)" line
+        printf("(empty)\n");   //Print the "(empty)" line
         return;
     }
     struct car *cur = head;
@@ -117,13 +117,13 @@ bool is_plate_in_list(struct car * head, char plate[]) {
     struct car *cur = head;
 
     while (cur != NULL) {
-        if (same_plate(cur->plate, plate)) {    /* this car's plate, and the one we're looking for */
+        if (same_plate(cur->plate, plate)) {    //This car's plate and the one we're looking for
             return true;
         }
         cur = cur->next;
     }
 
-    return false;      /* walked the whole list, never found it */
+    return false;      //Doesn't find it
 }
 
 /**
@@ -134,7 +134,7 @@ bool is_plate_in_list(struct car * head, char plate[]) {
  * pointers are not changed.
  */
 void swap(struct car *a, struct car *b) {
-    char temp_plate[MAX_PLATE_LEN + 1];     //Room for 8 characters plus '\0'
+    char temp_plate[MAX_PLATE_LEN + 1];     //Room for 8 characters plus '\0' (End character)
     int temp_mileage;
     int temp_date;
 
@@ -172,7 +172,7 @@ void sort_list(struct car ** head, bool sort_by_mileage, bool sort_by_return_dat
 
     bool swapped;
     do {
-        swapped = false;                    //Assume this pass finds nothing out of order
+        swapped = false;                    //Finds nothing out of order
         struct car *cur = *head;            //Start each pass at the first car
 
         while (cur->next != NULL) {
@@ -208,9 +208,9 @@ struct car * remove_car_from_list(struct car **head, char plate[]) {
     while (cur != NULL) {
         if (same_plate(cur->plate, plate)) {
             if (prev == NULL) {
-                *head = cur->next;          //Case 1: removing the first car
+                *head = cur->next;          //Removing the first car
             } else {
-                prev->next = cur->next;     //Case 2: skip over cur
+                prev->next = cur->next;     //Skip over cur
             }
             cur->next = NULL;               //Detach the removed car
             return cur;
@@ -233,9 +233,9 @@ struct car * remove_first_from_list(struct car **head) {
         return NULL;
     }
 
-    struct car *first = *head;    // save it before moving head
-    *head = (*head)->next;        // head now points at the 2nd node
-    first->next = NULL;           // detach the removed node
+    struct car *first = *head;    //Save it before moving head
+    *head = (*head)->next;        //Head points at the 2nd node
+    first->next = NULL;           //Detach the removed node
     return first;
 }
 

@@ -17,14 +17,17 @@ Yes, I used a number of them including websites online specifically with how to 
 
 ## Implementation
 Is the assignment complete? If not, mention what part of the assignment is missing or incomplete.
-Not complete yet. All functions in a1_functions.c are implemented and tested. The menu transactions in a1.c (main) are still in progress.
+Yes the assignment is complete and runs all the cases and functions with compliance to the rubric and requirements.
 
 ## How to Compile and Run
 Explain how to compile and run your program.
-Compile with 'make', which builds the executable `a1rental' using clang with -std=c99 -Wall -pedantic.
-Run with `./a1rental'. The program reads available.txt, rented.txt and repair.txt from the current directory at startup (a missing file gives an empty list) and saves the three lists back to them when you choose 7 (Quit).
-To use a file of inputs: `./a1rental < input1.txt'
-Run `make clean' to remove the .o files and the executable.
+
+Compile with make, which builds the executable a1rental using clang with -std=c99 -Wall -pedantic.
+Run with ./a1rental. The program reads available.txt, rented.txt, and repair.txt from the current directory at startup. A missing file gives an empty list. The program saves the three lists when you choose 7 (Quit).
+To use a file of inputs:
+./a1rental < input1.txt
+
+Run make clean to remove the .o files and the executable.
 
 ## Testing
 Optional: add the input/output of your testing here (for example, the sample run given in the assignment).
