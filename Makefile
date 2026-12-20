@@ -1,6 +1,4 @@
-# CIS*2520 F26 Assignment 1 - Makefile
-# Complete the four TODO items below. Every command line in a rule must
-# start with a TAB (not spaces). Do not change the compiler or the flags.
+# Makefile
 
 CC = clang
 CFLAGS = -std=c99 -Wall -pedantic
