@@ -1,8 +1,6 @@
 /*
  * Name: Zain Khaled
- * Student ID: 1376195
  * Date: Friday October 2nd, 2026
- * Assignment: CIS*2520 F26 Assignment 1 - Rental Car Linked Lists
  *
  * a1.c: main() and the menu loop of the car rental program.
  */
