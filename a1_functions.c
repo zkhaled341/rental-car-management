@@ -1,15 +1,6 @@
 /*
  * Name: Zain Khaled
- * Student ID: 1376195
  * Date: Friday October 2nd, 2026
- * Assignment: CIS*2520 F26 Assignment 1 - Rental Car Linked Lists
- *
- * a1_functions.c: the linked list functions used by main() in a1.c.
- * Do NOT change the names, parameters or return types of the functions below.
- * You may add helper functions. A helper called by any function in this file
- * must be defined (and declared, if needed) in this file, not in a1.c or a1.h.
- * Note: strcasecmp() is not part of C99. To compare plates without regard to
- * case, compare them character by character with toupper() (from ctype.h).
  */
 
 #include "a1.h"
