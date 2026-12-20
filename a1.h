@@ -1,14 +1,6 @@
 /*
  * Name: Zain Khaled
- * Student ID: 1376195
  * Date: Friday October 2nd, 2026
- * Assignment: CIS*2520 F26 Assignment 1 - Rental Car Linked Lists
- *
- * a1.h: structure definition, constants and function prototypes.
- * Do NOT change the structure, the constants or the prototypes given here.
- * Helper functions: a helper called by any function in a1_functions.c must be
- * defined (and declared, if needed) in a1_functions.c. A helper used only by
- * main() may be in a1.c. Do not add helper functions to this file.
  */
 
 #ifndef A1_H
